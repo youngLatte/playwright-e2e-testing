@@ -1,7 +1,11 @@
-import { test as setup, expect } from '@playwright/test';
+import { test, expect, request } from '@playwright/test';
 
-setup('delete article', async({request})=>{
-const deleteArticleResponse = await request.delete(`https://conduit-api.bondaracademy.com/api/articles/${process.env.SLUGID}`)
-expect(deleteArticleResponse.status()).toEqual(204)
 
-})
+test('like counter increase', async({page})=>{
+await page.goto('https://conduit.bondaracademy.com/');
+await page.getByText('Global Feed').click()
+const firstLikesButton = page.locator('app-article-preview').first().locator('button')
+await expect(firstLikesButton).toContainText('0')
+await firstLikesButton.click()
+await expect(firstLikesButton).toContainText('1')
+})   

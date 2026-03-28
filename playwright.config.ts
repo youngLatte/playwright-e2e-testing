@@ -51,12 +51,12 @@ export default defineConfig({
       name: 'articleCleanUp',
       testMatch: 'articleCleanUp.setup.ts'
     },
-    // {
-    //   name: 'regression',
-    //   testIgnore: 'likesCounter',
-    //   use: { ...devices['Desktop Chrome'], storageState: '.auth/user.json' },
-    //   dependencies: ['setup']
-    // },
+    {
+      name: 'regression',
+      testIgnore: 'likesCounter.spec.ts',
+      use: { ...devices['Desktop Chrome'], storageState: '.auth/user.json' },
+      dependencies: ['setup']
+    },
       {
       name: 'likesCounter',
       testMatch: 'likesCounter.spec.ts',
@@ -70,10 +70,18 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], storageState: '.auth/user.json' },
     },
     
+    {
+      name: 'workingWithAPI',
+      testMatch: 'workingWithAPI.spec.ts',
+      use: { ...devices['Desktop Chrome'], storageState: '.auth/user.json' },
+    },
     // {
-    //   name: 'workingWithAPI',
-    //   testMatch: 'workingWithAPI.spec.ts',
-    //   use: { ...devices['Desktop Chrome'], storageState: '.auth/user.json' },
+    //   name: 'mobile',
+    //   testMatch:'articleCreation.setup.ts',
+    //   use:{ ...devices['iPhone 15 Pro Max landscape'],
+    //     storageState: '.auth/user.json',
+    //     viewport: {width: 844, height: 390}
+    //   },
     // },
 
   ],
